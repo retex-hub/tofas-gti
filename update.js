@@ -342,6 +342,13 @@ ${streamUrl}
 
         console.log("Done. Streams generated:", count);
     } catch (err) {
+        healthReport.success = false;
         healthReport.error = err.message;
+        process.exitCode = 1;
+        console.error("Update failed:", err.message);
+        fs.writeFileSync(
+            "health.json",
+            JSON.stringify(healthReport, null, 2)
+        );
     }
 })();

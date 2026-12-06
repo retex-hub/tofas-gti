@@ -165,6 +165,7 @@ async function main() {
   ];
 
   let templateUrl = null;
+  let writtenCount = 0;
 
   console.log("Scanning streams...");
 
@@ -176,6 +177,7 @@ async function main() {
 
       const filePath = path.join(OUTPUT_FOLDER, `${ch.id}.m3u8`);
       fs.writeFileSync(filePath, `${M3U8_HEADER}\n${url}`);
+      writtenCount++;
 
       console.log(`Saved ${ch.id}`);
     } else {
@@ -192,12 +194,18 @@ async function main() {
 
       const filePath = path.join(OUTPUT_FOLDER, `${tId}.m3u8`);
       fs.writeFileSync(filePath, `${M3U8_HEADER}\n${finalUrl}`);
+      writtenCount++;
 
       console.log(`${tId}.m3u8 -> Stream: ${tId}.m3u8`);
     }
   } else {
     console.warn("No template stream found; skipping tabii streams.");
   }
+
+  if (writtenCount === 0) throw new Error("No streams generated");
 }
 
-main();
+main().catch((err) => {
+  console.error("Update failed:", err.message);
+  process.exitCode = 1;
+});

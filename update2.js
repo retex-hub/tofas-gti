@@ -348,6 +348,7 @@ ${streamUrl}
 
     const baseUrls = extractBaseUrls(iframeHtml);
     const baseUrl = await pickWorkingBaseUrl(baseUrls);
+    if (!baseUrl) throw new Error("Could not find a working stream base URL");
     console.log("Extracted baseUrl:", baseUrl);
 
     const count = await generateStreams(baseUrl);
